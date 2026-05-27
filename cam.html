@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <video id="my-video" width="300" muted playsinline autoplay></video>
+  <video id="remote-video" width="300" playsinline autoplay></video>
+
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script>
+    const peer = new Peer(); // 自分のIDを作成
+    
+    // カメラの起動
+    navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+      .then(stream => {
+        document.getElementById('my-video').srcObject = stream;
+        
+        // 相手にURLでアクセスされたらここに送る処理が必要
+        // 今回はシンプルにするため、ボタン等で相手のIDを入力して接続する形になります
+      });
+  </script>
+</body>
+</html>
